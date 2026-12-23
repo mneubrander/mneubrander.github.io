@@ -3,7 +3,7 @@
   {{ with site.GetPage "/sidebar" }}
     <aside class="profile" aria-label="Profile">
       {{ with .Resources.GetMatch "*headshot*" }}
-        <img src="{{ .RelPermalink }}" width="160" height="160" alt="{{ site.Title }}">
+        <img src="{{ .RelPermalink }}" width="124" height="124" alt="">
       {{ end }}
       <h1>{{ .Params.author }}</h1>
       <p>{{ .Params.role }} in<br>{{ .Params.field }}<br>{{ .Params.institution }}</p>

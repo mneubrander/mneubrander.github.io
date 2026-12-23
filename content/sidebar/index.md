@@ -13,7 +13,6 @@ interests:
 - Causal Inference
 - Natural Language Processing
 - Missing Data
-- Political Polarization
 ---
 
 ** index doesn't contain a body, just front matter above.
