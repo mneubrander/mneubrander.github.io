@@ -2,8 +2,9 @@
 <main class="overview">
   {{ with site.GetPage "/sidebar" }}
     <aside class="profile" aria-label="Profile">
-      {{ with .Resources.GetMatch "*headshot*" }}
-        <img src="{{ .RelPermalink }}" width="124" height="124" alt="">
+      {{ with resources.Get "portrait.png" }}
+        {{ $portrait := ((.Crop "990x990 Left").Crop "740x740 Center").Resize "400x webp q90" }}
+        <img src="{{ $portrait.RelPermalink }}" width="124" height="124" alt="">
       {{ end }}
       <h1>{{ .Params.author }}</h1>
       <p>{{ .Params.role }} in<br>{{ .Params.field }}<br>{{ .Params.institution }}</p>
