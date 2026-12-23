@@ -14,7 +14,7 @@
 
     <div class="project-list">
       {{ range $current.ByDate.Reverse }}
-        {{ partial "project-card.html" . }}
+        {{ partial "publication.html" (dict "project" . "overview" false) }}
       {{ end }}
     </div>
 
@@ -23,10 +23,9 @@
       {{ with $.Params.prior_intro }}
         <p class="project-section-intro">{{ . | markdownify }}</p>
       {{ end }}
-      <hr class="project-section-divider">
       <div class="project-list">
         {{ range .ByDate.Reverse }}
-          {{ partial "project-card.html" . }}
+          {{ partial "publication.html" (dict "project" . "overview" false) }}
         {{ end }}
       </div>
     {{ end }}

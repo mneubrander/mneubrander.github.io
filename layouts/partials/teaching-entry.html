@@ -1,0 +1,15 @@
+<div class="teaching-entry">
+  <div class="teaching-row">
+    <strong>{{ .role }}</strong>
+    {{ with .term }}<span>{{ . }}</span>{{ end }}
+  </div>
+  {{ with .detail }}<div>{{ . | markdownify }}</div>{{ end }}
+  {{ with .affiliation }}<div><em>{{ . }}</em></div>{{ end }}
+  {{ with .note }}<div class="mentor-note">{{ . }}</div>{{ end }}
+  {{ range .courses }}
+    <div class="teaching-row">
+      <div>{{ .detail | markdownify }}</div>
+      <span>{{ .term }}</span>
+    </div>
+  {{ end }}
+</div>

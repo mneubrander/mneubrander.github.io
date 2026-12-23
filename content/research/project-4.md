@@ -4,7 +4,7 @@ date: 2024-05-20
 status: "Published; Master's Thesis"
 collaborators: "with Roger B. Sidje"
 category: "prior"
-summary: "This work uses tensor representations to address the curse of dimensionality in solving the chemical master equation for biochemical reaction systems, and establishes the differences and similarities between two prominent modeling methods through computational examples and a mathematical proof/"
+summary: "We compared two ways to model biochemical reactions and showed how tensors can make large systems more manageable."
 links:
   - name: "SIAM SIURO"
     url: https://www.siam.org/media/23hh0okf/s131626pdf.pdf

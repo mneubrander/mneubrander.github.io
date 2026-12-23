@@ -1,0 +1,29 @@
+{{ $overview := .overview }}
+{{ with .project }}
+  {{ $id := .File.ContentBaseName }}
+  {{ $url := printf "%s#%s" .Parent.RelPermalink $id }}
+  <article id="{{ $id }}" class="publication">
+    <div class="publication-info">
+      {{ with .Params.image }}
+        {{ if $overview }}<a href="{{ $url }}" tabindex="-1" aria-hidden="true">{{ end }}
+        <img src="{{ . }}" alt="" loading="lazy">
+        {{ if $overview }}</a>{{ end }}
+      {{ end }}
+      <div>
+        <h3>{{ if $overview }}<a href="{{ $url }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h3>
+        <p>{{ .Params.collaborators }}</p>
+        <div class="publication-links">
+          {{ with .Params.status }}<span>{{ . }}</span>{{ end }}
+          {{ range .Params.links }}
+            {{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    {{ if not $overview }}
+      <p class="abstract">{{ .Params.summary | markdownify }}</p>
+      {{ with .Params.presentation }}<div class="presentation">{{ . | markdownify }}</div>{{ end }}
+      {{ range .Params.links }}{{ if not .url }}<small>{{ .name }}</small>{{ end }}{{ end }}
+    {{ end }}
+  </article>
+{{ end }}

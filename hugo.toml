@@ -4,7 +4,7 @@ languageCode = "en-us"
 title = "Marie Neubrander" # Or your full name
 theme = "hugo-apero"
 enableEmoji = true
-copyright = "© 2025 Marie Neubrander"
+copyright = "© 2026 Marie Neubrander"
 
 # Allow raw HTML inside Markdown (needed for callouts, custom divs, etc.)
 [markup]
@@ -40,7 +40,7 @@ copyright = "© 2025 Marie Neubrander"
 # This section is where you customize the Apero theme itself.
 [params]
   author = "Marie Neubrander"
-  description = "A personal website and blog." # A short description of your site
+  description = "Research and teaching by Marie Neubrander, Ph.D. candidate in Statistical Science at Duke University."
 
   # --- Font Settings expected by hugo-apero ---
   # Choose Tachyons font families or your own

@@ -1,313 +1,300 @@
-/* ============================================================
-   Personal color palette overrides for hugo-apero "sky" theme.
-   Tweak the hex values below to iterate in the browser.
+$ink: #292d33;
+$navy: #17365d;
+$pale-blue: #eff5fc;
+$rose: #a44765;
+$muted: #535e70;
+$line: #dce3ec;
+$sans: system-ui, sans-serif;
 
-   - Green  : headings, headlines, nav + sidebar links
-   - Pink   : body (inline) links, sidebar background tint
-   - Yellow : active nav underline + small heading accent
-   ============================================================ */
-
-$green:        #2d5f4a;
-$green-dark:   #1f3a30;
-$pink:         #c75d8c;
-$yellow:       #1f3a30;
-$pink-tint:    #f9f4f5;
-$pink-border:  #436691;  // #e8b94c is a warm yellow; good option
-$site-bg:      #ffffff;
-
-/* --- Override the theme's generated color classes ---------- */
-
-.custom-heading-color,
-.custom-headline-color        { color: $green; }
-.custom-nav-link-color        { color: $green; }
-.custom-sidebar-link-color    { color: $green; }
-.custom-body-link-color       { color: $pink; }
-.custom-sidebar-text-color    { color: $green-dark; }
-
-.bg-custom-site-bg-color      { background-color: $site-bg; }
-.bg-custom-sidebar-bg-color   { background-color: $pink-tint; }
-.bg-custom-nav-bg-color       { background-color: $yellow; }
-.bg-custom-button-bg-color    { background-color: $green; }
-.hover-bg-custom-button-hover-bg-color:hover { background-color: $pink; }
-
-.b--custom-border-color       { border-color: $pink-border; }
-
-/* The theme applies the classes above via @extend, which freezes
-   selector lists at compile time. So we also target the underlying
-   elements directly to win the cascade. */
-
-body                          { background-color: $site-bg; }
-
-h1, h2, h3, h4, h5, h6        { color: $green; }
-.f-headline,    .f-subheadline,
-.f-headline-ns, .f-subheadline-ns,
-.f-headline-m,  .f-subheadline-m,
-.f-headline-l,  .f-subheadline-l { color: $green; }
-
-.site-links a,
-.site-brand,
-.page-main a.link             { color: $green; }
-.page-main a:not(.link)       { color: $pink; }
-
-.about-sidebar,
-.page-sidebar                 { background-color: $pink-tint; color: $green-dark; }
-.about-sidebar a:not(.link),
-.page-sidebar  a:not(.link)   { color: $green; }
-
-/* Active + hover nav underline */
-.site-links a:after,
-.site-links a.active:after    { background-color: $yellow; }
-
-/* --- Layout tweaks ----------------------------------------- */
-
-/* Round corners + size cap for the homepage hero image */
-.home .page-content img.mv0.w-70-m {
-  border-radius: 12px;
-  width: auto !important;
-  max-width: 400px;
+@font-face {
+  font-family: ProfileSerif;
+  src: url('/fonts/Fraunces9pt-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
 }
 
-/* Faint divider line beneath the navigation, full-page-width */
-.nav-bar {
-  height: 2px;
-  background-color: $pink-border;
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  margin-top: 1rem;
-  margin-bottom: 0;
-  opacity: 0.7;
+body {
+  background: #fff;
+  color: $ink;
+  font: 1.0625rem/1.65 Georgia, serif;
 }
-
-/* Yellow underline accent on the main page heading ("About Me") */
-.about-main {
-  display: inline-block;
-  padding-bottom: 0.3rem;
-  border-bottom: 3px solid $yellow;
-}
-
-/* --- Research page project cards --------------------------- */
-
-.research-intro {
-  margin-bottom: 2.5rem;
-}
-
-.project-list {
+body .grid-container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 1rem;
+  min-height: 100vh;
+  max-width: none;
+  h1, h2, h3 {
+    color: $navy;
+    font: 600 1.6rem/1.23 ProfileSerif, Georgia, serif;
+    letter-spacing: -.025em;
+    margin: 0 0 1rem;
+  }
+  h1 { font-size: 2rem; }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1em; }
+  a, .page-main a:not(.link) {
+    color: $rose;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    background: none;
+    &:hover { color: $navy; }
+  }
+  .masthead, .colophon, .contacts, h3 {
+    a { text-decoration: none; color: $navy; }
+    a:hover { color: $rose; }
+  }
 }
-
-.project-section-heading {
-  margin-top: 3.5rem;
-  margin-bottom: 0.5rem;
-  font-size: 1.6rem;
-  color: $green;
+.masthead {
+  background: #fff;
+  border-bottom: 1px solid $line;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  nav, nav div { display: flex; align-items: center; justify-content: space-between; }
+  nav { min-height: 68px; font: 500 .95rem $sans; }
+  nav div { gap: 2rem; }
+  .wordmark { font: 600 1.2rem ProfileSerif, Georgia, serif; letter-spacing: -.035em; }
+  nav div a { padding: .4rem 0; border-bottom: 2px solid transparent; }
+  nav div a[aria-current] { color: $rose; border-color: $rose; }
 }
-
-.project-section-intro {
-  margin: 0 0 1rem 0;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: #555;
+.masthead nav, .overview, .colophon, .grid-container .page-main {
+  width: 90%;
+  max-width: 970px;
+  margin: 0 auto;
 }
-
-.project-section-divider {
-  border: 0;
-  height: 2px;
-  background-color: $green;
-  margin: 0.5rem 0 1.75rem 0;
+.overview, .grid-container .page-main { padding: 3.5rem 0 5rem; }
+.overview {
+  h2.section-label {
+    font: 600 .78rem/1.4 $sans;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: $muted;
+    margin-bottom: 1.25rem;
+  }
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 7%;
+  section + section {
+    margin-top: 2.2rem;
+    border-top: 1px solid $line;
+    padding-top: 2rem;
+  }
+  #education h3 { margin: 1.2rem 0 .25rem; font-size: 1.0625rem; }
+  .more { font: 600 .94rem $sans; }
 }
-
-.project-card {
-  display: flex;
-  gap: 1.5rem;
-  background: #ffffff;
-  border: 1px solid $pink-border;
-  border-radius: 10px;
-  padding: 1.5rem 2rem;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+.grid-container .profile {
+  text-align: center;
+  align-self: start;
+  font: .92rem/1.5 $sans;
+  color: $muted;
+  img { border-radius: 50%; object-fit: cover; }
+  h1 { font-size: 1.4rem; margin: .7rem 0 .35rem; }
+  p { margin-bottom: .65rem; }
+  .contacts { display: flex; gap: 1.1rem; justify-content: center; font-size: 1.2rem; }
+  .interests { border-top: 1px solid $line; margin-top: 1rem; padding-top: 1rem; }
+  h2 { font: 600 .82rem $sans; letter-spacing: .08em; text-transform: uppercase; }
+  ul { list-style: none; margin: 0; padding: 0; line-height: 1.8; font-size: .92rem; }
 }
-.project-card:hover {
-  box-shadow: 0 6px 20px rgba(45, 95, 74, 0.08);
-  transform: translateY(-2px);
+@media (min-width: 801px) and (min-height: 740px) {
+  .profile { position: sticky; top: 105px; }
 }
-
-.project-card-thumb {
-  flex-shrink: 0;
-  align-self: flex-start;
-  width: 150px;
-  height: 150px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-.project-card-body {
-  flex: 1;
-  min-width: 0;
-}
-
-@media screen and (max-width: 600px) {
-  .project-card { flex-direction: column; }
-  .project-card-thumb { width: 100%; height: 200px; }
-}
-
-/* Muted variant for prior research */
-.project-card--prior {
-  border-color: #d0d0d0;
-}
-.project-card--prior:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-}
-
-.project-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.25rem;
-}
-.project-card-title {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  color: $green;
-  font-size: 1.4rem;
-}
-
-.project-status {
-  display: inline-block;
-  flex-shrink: 0;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: $green-dark;
-  background: rgba(232, 185, 76, 0.25); /* soft yellow */
-  padding: 0.25rem 0.7rem;
-  border-radius: 3px;
-  white-space: nowrap;
-  margin-top: 0.4rem;  /* nudge down to visually align with title text */
-}
-
-.project-collaborators {
-  font-size: 0.9rem;
-  font-style: italic;
-  color: #6b6b6b;
-  margin: 0.25rem 0 0.75rem 0;
-}
-
-.project-summary {
-  margin: 0.5rem 0 0 0;
-  line-height: 1.55;
-}
-
-.project-links {
-  list-style: none;
-  padding: 0;
-  margin: 1.25rem 0 0 0;
-  display: flex;
-  gap: 0.5rem;
+.colophon {
   flex-wrap: wrap;
-}
-.project-links li { margin: 0; }
-.project-links a {
-  display: inline-block;
-  padding: 0.3rem 0.85rem;
-  font-size: 0.85rem;
-  border: 1px solid $pink;
-  border-radius: 4px;
-  color: $pink;
-  text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.project-links a:hover {
-  background: $pink;
-  color: #ffffff;
+  gap: .5rem;
+  small { flex-basis: 100%; font: .76rem/1.5 $sans; }
+  small a { color: inherit; text-decoration: underline; text-decoration-color: $line; }
+  order: 99;
+  margin-top: auto;
+  border-top: 1px solid $line;
+  padding: 1.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  color: $muted;
+  font: .85rem $sans;
 }
 
-/* --- Teaching page ----------------------------------------- */
-
-/* Hide the auto-injected heading anchor icons (link chain glyphs) */
-svg.anchor-symbol {
-  display: none;
+// Detail pages
+.grid-container .page-main {
+  max-width: 760px;
+  .research-intro { font: inherit; }
+  h2 { margin-top: 2.5rem; }
+  .project-section-heading { border-top: 1px solid $line; padding-top: 2rem; }
+  .project-card {
+    border-top: 1px solid $line;
+    padding: 2rem 0;
+    &:target h3 { color: $rose; }
+    h3 { font-size: 1.25rem; margin-bottom: .6rem; }
+    display: flex;
+    align-items: flex-start;
+    gap: 1.6rem;
+    .project-card-thumb {
+      width: 29%;
+      flex-shrink: 0;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      flex-direction: column;
+      gap: 1rem;
+      .project-card-thumb { width: 200px; }
+    }
+  }
+  .project-status { font: 600 .85rem $sans; color: $rose; }
+  .project-collaborators { font: .95rem/1.55 $sans; color: $muted; margin-top: .5rem; }
+  .project-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1em; margin: 0; font: 500 .95rem $sans; color: $muted; }
+  .award-callout { padding-left: 1rem; border-left: 3px solid $rose; }
+  .award-title { font-weight: bold; margin: .25rem 0; }
+  .teaching-content ul { padding-left: 1.25rem; }
+}
+@media (max-width: 800px) {
+  .masthead nav div { gap: 1rem; }
+  .overview { display: block; max-width: 650px; }
+  .overview, .grid-container .page-main { padding: 2rem 0 3rem; }
+  .grid-container .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 27%) 1fr;
+    gap: .3rem 5%;
+    text-align: left;
+    margin-bottom: 2rem;
+    img { grid-row: 1 / 4; align-self: center; justify-self: end; width: 100%; max-width: 128px; height: auto; }
+    p, h1 { margin: 0; }
+    p { font-size: .88rem; }
+    .contacts { justify-content: flex-start; }
+    .interests { display: none; }
+  }
+}
+@media (max-width: 640px) {
+  .masthead nav { min-height: 54px; font-size: clamp(.75rem, 3.6vw, .92rem); }
+  .masthead nav div { width: 100%; gap: .25rem; flex-wrap: wrap; }
+  .wordmark { display: none; }
+  body { font-size: 1rem; }
+  .grid-container .profile h1 { font-size: 1.22rem; }
 }
 
-/* Award callout — used at the top of the teaching page */
-.award-callout {
-  background: rgba(93, 157, 225, 0.13);     /* soft yellow tint */
-  border-left: 5px solid $green;
-  padding: 1rem 1.5rem;
-  border-radius: 0 8px 8px 0;
-  margin: 1.5rem 0 2.5rem 0;
+// The same publication row opens a full summary on the research page.
+.grid-container .publication {
+  padding: 1rem;
+  margin: 0 -1rem .5rem;
+  border-radius: 10px;
+  &:hover, &:focus-within, &:target { background: $pale-blue; }
+  .publication-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    img {
+      display: block;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      width: 156px;
+      max-width: none;
+      height: 117px;
+      padding: 8px;
+      object-fit: contain;
+      background: white;
+      border: 1px solid $line;
+      border-radius: 8px;
+    }
+    h3 { font-size: 1.04rem; line-height: 1.35; margin-bottom: .35rem; }
+    p { color: $muted; font: .9rem/1.5 $sans; margin-bottom: .6rem; }
+  }
+  .publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    font: 500 .8rem/1.4 $sans;
+    span, a { padding: .18rem .65rem; border-radius: 1rem; }
+    span { background: #e0ebfa; color: $navy; }
+    a {
+      border: 1px solid #deb8c5;
+      color: $rose;
+      text-decoration: none;
+      &:hover { background: $rose; color: white; }
+    }
+  }
+  .presentation { margin-top: .7rem; font: .9rem/1.5 $sans; color: $muted; }
+  .abstract { margin: 1rem 0 0; }
+  small { font: .85rem $sans; color: $muted; }
 }
-.award-callout .award-label {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: $green;
-  margin-bottom: 0.5rem;
-}
-.award-callout .award-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #2a2a2a;
-  margin: 0;
-}
-.award-callout .award-desc {
-  font-size: 0.95rem;
-  color: #5a5a5a;
-  margin: 0.2rem 0 0 0;
-}
-
-.teaching-content {
-  font-size: 1.05rem;
-}
-
-.teaching-content h2 {
-  color: $green;
-  font-size: 1.4rem;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-}
-
-/* Horizontal divider above every section heading except the first */
-.teaching-content h2:not(:first-of-type) {
-  border-top: 1px solid $pink;
-  padding-top: 2rem;
-  margin-top: 3rem;
-}
-
-/* Tighter, bullet-less course lists */
-.teaching-content ul {
-  list-style: none;
-  padding-left: 0;
-  margin: 0.5rem 0 0 0;
-}
-.teaching-content ul li {
-  padding: 0.15rem 0;
-  line-height: 1.5;
+@media (max-width: 580px) {
+  .grid-container .publication {
+    margin: 0 -.65rem .5rem;
+    padding: .8rem .65rem;
+    .publication-info { flex-direction: column; gap: .75rem; }
+  }
 }
 
-/* Reset default paragraph margins inside list items (Markdown wraps
-   items in <p> when any item has a nested description) */
-.teaching-content li p {
-  margin: 0;
+// CV-style teaching entries
+.grid-container .teaching {
+  .teaching-entry strong { font: 600 .96rem/1.45 $sans; color: $ink; text-wrap: balance; }
+  max-width: 860px;
+  font-size: 1rem;
+  line-height: 1.45;
+  h2 { border-bottom: 1px solid $line; padding-bottom: .65rem; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+}
+.teaching-entry {
+  margin-bottom: 1.4rem;
+  strong { font-size: 1.0625rem; color: $navy; }
+}
+.teaching-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: .3rem;
+  > span { font: italic .98rem/1.4 Georgia, serif; color: $muted; }
+}
+.mentor-note { margin-top: .35rem; }
+@media (max-width: 700px) {
+  .teaching-row {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+    margin-bottom: .75rem;
+    > span { font-size: .91rem; }
+  }
+  .teaching-entry .teaching-row:first-child { margin-bottom: .25rem; }
 }
 
-/* Second-and-later paragraphs inside a list item = course descriptions.
-   Indent them to roughly align with where the course name starts
-   (after "STA NNN: " ~= 9 characters wide). */
-.teaching-content li p + p {
-  padding-left: 9ch;
-  font-size: 0.95em;
-  color: #5a5a5a;
-  margin: 0.25rem 0 0.5rem 0;
-  line-height: 1.5;
+.grid-container .teaching-honors {
+  background: $pale-blue;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 2rem;
+  color: $muted;
+  font: .92rem/1.45 $sans;
+
+  span { font-weight: 600; color: $rose; }
+  h3 { margin: .25rem 0; font: 600 clamp(1rem, 5vw, 1.15rem)/1.35 $sans; letter-spacing: -.015em; text-wrap: balance; }
+  h3 a:not(.link) {
+    color: $navy;
+    text-decoration-color: $line;
+    &:hover { color: $rose; text-decoration-color: currentColor; }
+  }
+  @media (max-width: 850px) { grid-template-columns: 1fr; }
+}
+
+.overview .project-affiliation { font-size: 1rem; text-wrap: balance; }
+.overview .teaching-entry .teaching-row {
+  grid-template-columns: 1fr;
+  gap: .1rem;
+}
+
+.teaching-entry code {
+  font: 500 .9em ui-monospace, "SFMono-Regular", Menlo, monospace;
+  white-space: nowrap;
+  color: $navy;
+  background: none;
+  padding: 0;
+}
+.teaching-entry a code { color: inherit; }
+.session-info::before { content: "· "; }
+@media (max-width: 700px) {
+  .session-info { display: block; }
+  .session-info::before { content: none; }
 }

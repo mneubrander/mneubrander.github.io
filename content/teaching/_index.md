@@ -1,65 +1,46 @@
 ---
-title: "Teaching"
-description: "Teaching experience and mentorship."
+title: Teaching
+description: Teaching and undergraduate research mentorship at Duke University and beyond.
+experience:
+  - role: Undergraduate Research Mentor
+    term: Fall 2026 – Spring 2027
+    current: true
+    detail: "[Mental Health and the Justice System in Durham County](https://bassconnections.duke.edu/project/mental-health-and-justice-system-durham-county-2026-2027/)"
+    affiliation: Bass Connections, Duke University
+    note: Mentoring undergraduates in statistical analyses of recidivism in Durham County.
+  - role: Instructor of Record
+    term: Summer 2025
+    detail: "[`STA 199` · Introduction to Data Science](https://sta199-su25.github.io), *Duke University*"
+  - role: Teaching Assistant
+    courses:
+      - detail: "`STA 199` (Head TA) · Introduction to Data Science, *Duke University*"
+        term: Fall 2024, Fall 2025
+      - detail: "`STA 199` · Introduction to Data Science, *Duke University*"
+        term: Fall 2023
+      - detail: "`CS 100` / Honors `CS 100` · Computer Science I for Majors, *University of Alabama*"
+        term: Spring 2018 – Fall 2022
+      - detail: "`MIS 501` · Application Development for the Data-Driven Organization, *University of Alabama*"
+        term: Summer 2022
+  - role: Fulbright English Teaching Assistant
+    term: August 2022 – July 2023
+    detail: "[AnHu Elementary School](/miscellaneous/#fulbright), *Kinmen, Taiwan*"
+honors:
+  - title: Bass Instructional Fellowship
+    term: 2027–2028 · Awarded in 2026
+    detail: Duke University Graduate School
+    url: https://gradschool.duke.edu/professional-development/programs/bass-instructional-fellowships/bass-instructor-record-fellowships/
+  - title: Teaching Assistant of the Year
+    url: https://stat.duke.edu/past-recipients
+    term: 2024–2025
+    detail: Duke University Department of Statistical Science
+development:
+  - detail: "Certificate in College Teaching, *Duke University*"
+    term: In progress
+  - detail: '[Breaking the Syntax Barrier](https://www.causeweb.org/cause/ecots/ecots26/program/breakouts/5C "Breaking the Syntax Barrier: Empowering Students to Code in Any Language") <span class="session-info">eCOTS breakout session with Kat Husar</span>'
+    term: Summer 2026
+service:
+  - detail: "Co-organizer, [ASA DataFest at Duke](https://dukestatsci.github.io/datafest/)"
+    term: March 2026
+  - detail: "Event Judge, *North Carolina Science Olympiad*"
+    term: "2026"
 ---
-
-<div class="award-callout">
-  <span class="award-label">Award · 2024–2025</span>
-  <p class="award-title">PhD TA of the Year</p>
-  <p class="award-desc">Duke University Department of Statistical Science</p>
-</div>
-
-## Instructor of Record
-
-- **STA 199**:  Intro to Data Science and Statistical Thinking, Duke University, Department of Statistical Science, Summer 2025
-
-
-  Led and developed material for a course covering data wrangling, visualization, modeling, and hypothesis testing. Trained students from diverse backgrounds in R, RStudio, and Git; mentored case studies analyzing real-world data sets
-
-  [Course Site](https://sta199-su25.github.io)
-
-## Mentorship
-
-- Bass Connections: Mental Health and the Justice System in Durham County.  
-
-  Project Manager
-
-  More information coming soon!
-
-
-## Teaching Assistant 
-
-***Duke University, 2023 – present***
-
-- STA 199: Intro to Data Science and Statistical Thinking (Fall 2023, Fall 2024, Fall 2025), Head TA
-
-  Course material: Taught in R. Covers data wrangling, visualization, modeling, and hypothesis testing.
-
-  Role: Managed coordinating of ~20 TAs accross sections. Taught multiple lab sections (~30 student each), held office hours, and graded homeworks.
-
-***University of Alabama, 2018 - 2021***
-
-- CS 100: Computer Science 1 for Majors
-
-  Course material: Taught in C. A survey of programming concepts including conditionals, loops, arrays, and pointers.
-
-  Role: Assisted at labs and graded quizzes/exams. Each semester I worked with up to 200 students across multiple sections.
-
-- MIS 501: Application Development for the Data-Driven Organization (Master's Level)
-
-  Course material: Introduces Python concepts for data collection and analysis.
-
-  Role: Graded projects, homeworks, and exams. Held office hours.
-
-
-## Service & Outreach
-
-- Duke DataFest, Co-Coordinator (2026)
-
-  Coordinated judges and volunteers for a 2+ day data analysis competition with over 100 student participants ([more info here]((https://dukestatsci.github.io/datafest/))).
-
-- Science Olympiad, Volunteer (2026 – present)
-
-  Volunteered at the Durham Regional Competition and the NC State Tournament (both B/C divisions). Continuing in the 2027 season.
-
-

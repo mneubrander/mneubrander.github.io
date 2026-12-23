@@ -1,0 +1,8 @@
+{{ define "main" }}
+<main class="page-main">
+  <h1>{{ .Parent.Title }}</h1>
+  {{ partial "publication.html" (dict "project" . "overview" false) }}
+  {{ .Content }}
+  <a href="{{ .Parent.RelPermalink }}">All research →</a>
+</main>
+{{ end }}

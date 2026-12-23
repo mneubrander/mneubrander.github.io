@@ -16,3 +16,6 @@ reveal.js/
 .DS_Store
 
 
+
+# Local CV contains unpublished work
+/CV.pdf

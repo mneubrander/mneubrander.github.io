@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <pattern id="cells" width="22" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="14" rx="2" fill="#add7c5"/>
+    </pattern>
+    <rect id="blank" width="18" height="14" rx="2" fill="white" stroke="#963957" stroke-dasharray="3 2"/>
+  </defs>
+  <path fill="url(#cells)" d="M22 18h108v68H22z"/>
+  <use href="#blank" x="44" y="18"/><use href="#blank" x="88" y="36"/>
+  <use href="#blank" x="22" y="54"/><use href="#blank" x="44" y="54"/>
+  <use href="#blank" x="66" y="54"/><use href="#blank" x="88" y="54"/>
+  <use href="#blank" x="110" y="54"/><use href="#blank" x="66" y="72"/>
+  <path stroke="#174d42" stroke-width="2" d="M22 92h106"/>
+  <path stroke="#174d42" stroke-width="8" stroke-dasharray="18 4" d="M22 101h106"/>
+</svg>

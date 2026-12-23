@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main class="page-main">
+  <h1>{{ .Parent.Title }}</h1>
+  {{ partial "project-card.html" . }}
+  <a href="{{ .Parent.RelPermalink }}">More from Miscellaneous →</a>
+</main>
+{{ end }}

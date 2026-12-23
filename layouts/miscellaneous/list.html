@@ -9,7 +9,7 @@
     {{ end }}
 
     <div class="project-list">
-      {{ range .Pages.ByDate.Reverse }}
+      {{ range .RegularPages.ByWeight }}
         {{ partial "project-card.html" . }}
       {{ end }}
     </div>

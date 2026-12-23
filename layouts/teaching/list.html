@@ -1,13 +1,28 @@
 {{ define "main" }}
-<main class="page-main pa4" role="main">
-  <section class="page-content mw8 center">
-
-    <h1 class="f2 f1-m f1-l fw5-ns mv4 lh-solid tracked-tight-ns">{{ .Title }}</h1>
-
-    <div class="teaching-content lh-copy">
-      {{ .Content }}
-    </div>
-
+<main class="page-main teaching">
+  <h1>{{ .Title }}</h1>
+  <h2 id="awards">Awards</h2>
+  <section class="teaching-honors" aria-labelledby="awards">
+    {{ range .Params.honors }}
+      <div>
+        <span>{{ .term }}</span>
+        <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        <div>{{ .detail }}</div>
+      </div>
+    {{ end }}
   </section>
+  <h2>Teaching Experience</h2>
+  {{ range .Params.experience }}
+    {{ partial "teaching-entry.html" . }}
+  {{ end }}
+  {{ range slice (dict "title" "Teaching Development" "entries" .Params.development) (dict "title" "Service" "entries" .Params.service) }}
+    <h2 id="{{ .title | anchorize }}">{{ .title }}</h2>
+    {{ range .entries }}
+      <div class="teaching-row">
+        <div>{{ .detail | markdownify }}</div>
+        <span>{{ .term }}</span>
+      </div>
+    {{ end }}
+  {{ end }}
 </main>
 {{ end }}
